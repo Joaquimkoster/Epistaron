@@ -1,24 +1,21 @@
 # Epistaron
 
-Interface de uma plataforma educacional de matemática, em português, com identidade em branco, preto e azul.
+A Portuguese-language math learning interface, from fundamentals through high school. Built with React, TypeScript, Vite, Tailwind CSS, and Lucide React.
 
-O fluxo é direto: **módulos → explicações, fórmulas, exercícios e materiais de apoio**.
+## Getting started
 
-## Requisitos
-
-- Node.js 24 ou superior. O arquivo `.nvmrc` e a integração contínua usam Node.js 24.
-- npm.
-
-## Desenvolvimento
+Requires **Node.js 24+** and npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Abra o endereço informado pelo Vite, normalmente `http://localhost:5173`.
+Open the URL shown by Vite, usually `http://localhost:5173`.
 
-## Verificações antes do commit
+For production, run `npm run build`. Output is generated in `dist/`; use `npm run preview` to preview it locally.
+
+## Checks
 
 ```bash
 npm run check
@@ -26,54 +23,16 @@ npx playwright install chromium
 npm test
 ```
 
-`check` executa lint, verificação de formatação e compilação com checagem de tipos. O navegador de testes precisa ser instalado apenas na primeira execução, ou após uma atualização do Playwright.
+`check` runs lint, formatting checks, type checking, and the production build. Install Chromium on first use or after updating Playwright. Tests use port `4173` and cover navigation, keyboard access, scrolling, responsive layouts, and accessibility.
 
-Para usar o Chrome já instalado no sistema, no Linux ou macOS:
+To use an installed Chrome browser on Linux or macOS: `PLAYWRIGHT_CHANNEL=chrome npm test`.
 
-```bash
-PLAYWRIGHT_CHANNEL=chrome npm test
-```
+GitHub Actions runs checks and tests on pushes and pull requests.
 
-Os testes utilizam a porta `4173`, separada do servidor de desenvolvimento. A integração contínua executa as mesmas verificações em pushes e pull requests.
+## Current scope
 
-| Comando                | Finalidade                                                       |
-| ---------------------- | ---------------------------------------------------------------- |
-| `npm run dev`          | Iniciar o ambiente de desenvolvimento                            |
-| `npm run lint`         | Analisar React e TypeScript com ESLint                           |
-| `npm run typecheck`    | Verificar tipos sem gerar arquivos                               |
-| `npm run format`       | Formatar os arquivos do projeto                                  |
-| `npm run format:check` | Conferir a formatação sem alterar arquivos                       |
-| `npm run build`        | Verificar tipos e gerar a versão de produção em `dist/`          |
-| `npm run preview`      | Servir a versão de produção para conferência local               |
-| `npm test`             | Executar os testes de navegação, responsividade e acessibilidade |
+- Nine math modules with learning-stage filters.
+- Expandable categories for explanations, formulas, exercises, and supporting materials.
+- Responsive layout, keyboard navigation, and direct module URLs.
 
-## Escopo atual
-
-- Lista de nove módulos, dos fundamentos ao ensino médio.
-- Filtros por etapa, mantendo o título e a lista na mesma posição.
-- Categorias expansíveis com os assuntos planejados para cada módulo.
-- URLs com hash, acesso direto e suporte a voltar e avançar no navegador.
-- Layout responsivo, navegação por teclado e rolagem funcional com a barra oculta.
-
-Os conteúdos marcados como “Em preparação” representam a organização prevista. As aulas, fórmulas e exercícios completos ainda não estão publicados. Não há autenticação, backend ou persistência de progresso nesta etapa.
-
-As fontes Inter e JetBrains Mono são carregadas pelo Google Fonts, com alternativas locais. Não há APIs pagas.
-
-## Organização
-
-```text
-src/
-  components/
-    ModuleList.tsx      Lista e filtros de módulos
-    ModuleContent.tsx   Cabeçalho e categorias de conteúdo
-  lib/
-    modules.ts          Dados e tipos dos módulos
-    useHashRoute.ts     Navegação por URL com hash
-  App.tsx               Composição das páginas e tratamento de rotas
-  main.tsx              Inicialização do React
-  styles.css            Identidade visual e regras responsivas
-tests/
-  home.spec.ts          Testes no navegador
-```
-
-A implementação usa React, TypeScript, Vite, Tailwind CSS e Lucide React. Dependências, arquivos de produção, relatórios de testes e configurações locais ficam fora do versionamento pelo `.gitignore`.
+Learning content is still in preparation. This version provides the navigation structure, without a backend, authentication, or progress tracking.
